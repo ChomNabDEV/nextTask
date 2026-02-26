@@ -2,11 +2,411 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Unknown Signal</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Creepster&display=swap");
+
+      body {
+        margin: 0;
+        background: black;
+        color: #ff4d4d;
+        font-family: "Creepster", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Flicker effect */
+      body::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 0, 0, 0.05);
+        animation: flicker 0.2s infinite;
+      }
+
+      @keyframes flicker {
+        0% {
+          opacity: 0.1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0.1;
+        }
+      }
+
+      .box {
+        background: rgba(20, 0, 0, 0.9);
+        padding: 30px;
+        border: 2px solid red;
+        text-align: center;
+        width: 340px;
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: 22px;
+        color: #ff1a1a;
+      }
+
+      input {
+        margin-top: 10px;
+        padding: 8px;
+        width: 80%;
+        background: black;
+        color: red;
+        border: 1px solid red;
+      }
+
+      button {
+        margin-top: 10px;
+        padding: 8px 16px;
+        background: darkred;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .final {
+        font-size: 18px;
+        margin-top: 15px;
+        color: #ff6666;
+      }
+      /* SHAKE EFFECT */
+      @keyframes shake {
+        0% {
+          transform: translate(0px, 0px);
+        }
+        25% {
+          transform: translate(5px, -5px);
+        }
+        50% {
+          transform: translate(-5px, 5px);
+        }
+        75% {
+          transform: translate(5px, 5px);
+        }
+        100% {
+          transform: translate(0px, 0px);
+        }
+      }
+
+      .shake {
+        animation: shake 0.3s;
+      }
+
+      /* RED FLASH */
+      .flash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: red;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      .flash.active {
+        animation: flashAnim 0.3s;
+      }
+
+      @keyframes flashAnim {
+        0% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* GLITCH TEXT */
+      .glitch {
+        position: relative;
+        color: #ff1a1a;
+        animation: glitch 0.2s infinite;
+      }
+
+      @keyframes glitch {
+        0% {
+          text-shadow:
+            2px 0 red,
+            -2px 0 blue;
+        }
+        50% {
+          text-shadow:
+            -2px 0 red,
+            2px 0 blue;
+        }
+        100% {
+          text-shadow:
+            2px 0 red,
+            -2px 0 blue;
+        }
+      }
+      /* CAMERA WARNING OVERLAY */
+      .camera-warning {
+        position: fixed;
+        inset: 0;
+        background: black;
+        color: red;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: monospace;
+        font-size: 20px;
+        text-align: center;
+        z-index: 2000;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .camera-warning.active {
+        animation: camFlash 2s forwards;
+      }
+
+      @keyframes camFlash {
+        0% {
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* JUMPSCARE IMAGE */
+      .jumpscare {
+        position: fixed;
+        inset: 0;
+        background: url("https://i.imgur.com/8fK4h6G.png") center/cover
+          no-repeat;
+        z-index: 3000;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .jumpscare.active {
+        animation: jumpFlash 0.25s forwards;
+      }
+
+      @keyframes jumpFlash {
+        0% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    convert this into a plain text with key 4. You will know where to go <br />
-    <u>glsqrefhiz.kmxlyf.ms/tpemrXibx</u>
+    <div id="cameraWarning" class="camera-warning">
+      ⚠ CAMERA ACCESS DETECTED ⚠<br />
+      Uploading image to server...
+    </div>
+
+    <div id="jumpscare" class="jumpscare"></div>
+
+    <audio
+      id="screamSound"
+      src="https://www.myinstants.com/media/sounds/movie_1.mp3"
+    ></audio>
+    <div id="flash" class="flash"></div>
+    <audio
+      id="glitchSound"
+      src="https://www.myinstants.com/media/sounds/glitch.mp3"
+    ></audio>
+    <!-- Step 1 -->
+    <div class="box" id="step1">
+      <h1>x² − 22x + 121 = 0</h1>
+      <p>...solve it...</p>
+      <input id="a1" />
+      <br />
+      <button onclick="check1()">Enter</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="box hidden" id="step2">
+      <h1>x² − 1292x + 417316 = 0</h1>
+      <p>...it gets harder...</p>
+      <input id="a2" />
+      <br />
+      <button onclick="check2()">Enter</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="box hidden" id="step3">
+      <h1>x² − 386x + 37249 = 0</h1>
+      <p>...last chance...</p>
+      <input id="a3" />
+      <br />
+      <button onclick="check3()">Enter</button>
+    </div>
+
+    <!-- Final -->
+    <div class="box hidden" id="final">
+      <h1>⚠ SIGNAL FOUND 4⚠</h1>
+      <div class="final" id="cipherText"></div>
+    </div>
+
+    <audio
+      id="typeSound"
+      src="https://www.myinstants.com/media/sounds/typewriter-1.mp3"
+      preload="auto"
+    ></audio>
+    <script>
+      // Caesar Cipher function
+      function caesarCipher(text, shift) {
+        return text
+          .split("")
+          .map((char) => {
+            if (char.match(/[a-z]/i)) {
+              let code = char.charCodeAt(0);
+              let base = code >= 65 && code <= 90 ? 65 : 97;
+              return String.fromCharCode(((code - base + shift) % 26) + base);
+            }
+            return char;
+          })
+          .join("");
+      }
+
+      function check1() {
+        if (document.getElementById("a1").value == "11") {
+          step1.classList.add("hidden");
+          step2.classList.remove("hidden");
+        } else {
+          triggerErrorEffect();
+        }
+      }
+
+      function fakeCameraWarning() {
+        let cam = document.getElementById("cameraWarning");
+        cam.classList.add("active");
+
+        setTimeout(() => {
+          cam.classList.remove("active");
+        }, 2000);
+      }
+
+      function randomJumpscare() {
+        if (Math.random() < 0.4) {
+          // 40% chance
+          let jump = document.getElementById("jumpscare");
+          let sound = document.getElementById("screamSound");
+
+          jump.classList.add("active");
+          sound.currentTime = 0;
+          sound.play();
+
+          setTimeout(() => {
+            jump.classList.remove("active");
+          }, 250);
+        }
+      }
+
+      function triggerErrorEffect() {
+        // existing effects
+        let sound = document.getElementById("glitchSound");
+        sound.currentTime = 0;
+        sound.play();
+
+        document.body.classList.add("shake");
+
+        let flash = document.getElementById("flash");
+        flash.classList.add("active");
+
+        document.querySelectorAll("h1, p").forEach((el) => {
+          el.classList.add("glitch");
+        });
+
+        // NEW HORROR FEATURES
+        fakeCameraWarning();
+        randomJumpscare();
+
+        setTimeout(() => {
+          document.body.classList.remove("shake");
+          flash.classList.remove("active");
+
+          document.querySelectorAll(".glitch").forEach((el) => {
+            el.classList.remove("glitch");
+          });
+        }, 300);
+      }
+
+      function check2() {
+        if (document.getElementById("a2").value == "646") {
+          step2.classList.add("hidden");
+          step3.classList.remove("hidden");
+        } else triggerErrorEffect();
+      }
+
+      function check3() {
+        if (document.getElementById("a3").value == "193") {
+          step3.classList.add("hidden");
+          final.classList.remove("hidden");
+
+          let message =
+            "Contact this number from the answer to put 646 , 11 , 193 by saying any word . Remember this is the phone number so make sure this name is chom.... before chatting with .Good luck and be safe . ";
+
+          let encrypted = caesarCipher(message, 4);
+
+          typeEffect(encrypted); // Typing + sound now
+        } else triggerErrorEffect();
+      }
+
+      // typing horror effect
+      function typeEffect(text) {
+        let i = 0;
+        let speed = 50;
+        let output = document.getElementById("cipherText");
+        let typeSound = document.getElementById("typeSound");
+
+        function typing() {
+          if (i < text.length) {
+            output.innerHTML += text.charAt(i);
+            i++;
+
+            // Play a short sound asynchronously (clone audio)
+            let soundClone = typeSound.cloneNode();
+            soundClone.play();
+
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }
+
+      // Disable right click
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      // Disable common devtools keys
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && e.key === "I") ||
+          (e.ctrlKey && e.shiftKey && e.key === "J") ||
+          (e.ctrlKey && e.key === "U")
+        ) {
+          e.preventDefault();
+        }
+      });
+    </script>
   </body>
 </html>
